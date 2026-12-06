@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Museum Zoologi Frater Vianney</title>
+  <meta name="description" content="Sistem Informasi Pengelolaan Koleksi Museum Zoologi Frater Vianney — Jl. Mahameru VE 7 Tidar No.10, Karangwidoro, Dau, Kota Malang">
+  <meta name="theme-color" content="#0f3d33">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Museum Zoologi">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta property="og:title" content="Museum Zoologi Frater Vianney">
+  <meta property="og:image" content="icon-512.png">
+  <style>
+    html,body{margin:0;height:100%;background:#0f3d33;overflow:hidden}
+    iframe{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;background:#f4f0e6}
+    .splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0f3d33;color:#ecf5ef;font-family:system-ui,-apple-system,Segoe UI,sans-serif;text-align:center;padding:24px;transition:opacity .4s;z-index:2}
+    .splash img{width:96px;height:96px;animation:wig 1.6s ease-in-out infinite}
+    .splash b{font-size:20px}
+    .splash small{opacity:.7}
+    .splash a{color:#e3a72f;font-size:14px;opacity:0;transition:opacity .4s}
+    .splash.slow a{opacity:1}
+    .splash.done{opacity:0;pointer-events:none}
+    @keyframes wig{50%{transform:rotate(-6deg) scale(1.05)}}
+    @media (prefers-reduced-motion:reduce){.splash img{animation:none}}
+  </style>
+</head>
+<body>
+  <div class="splash" id="splash">
+    <img src="icon.svg" alt="">
+    <b>Museum Zoologi Frater Vianney</b>
+    <small>Memuat aplikasi…</small>
+    <a href="https://script.google.com/macros/s/AKfycbyp2JK75q_t-loDjKLOuZUUT5_AQP5ed8zXjaknDLwVENOqDn9D6nPlfvjUk6O7mjwo/exec" target="_top">Lama? Buka langsung di sini →</a>
+  </div>
+  <iframe id="app" src="https://script.google.com/macros/s/AKfycbyp2JK75q_t-loDjKLOuZUUT5_AQP5ed8zXjaknDLwVENOqDn9D6nPlfvjUk6O7mjwo/exec" title="Museum Zoologi Frater Vianney" allow="clipboard-write"></iframe>
+  <script>
+    // Alamat web app Google Apps Script — ganti bila deploy ulang dengan URL baru
+    var s = document.getElementById('splash');
+    document.getElementById('app').addEventListener('load', function(){ s.classList.add('done'); });
+    setTimeout(function(){ s.classList.add('slow'); }, 7000);
+  </script>
+</body>
+</html>
