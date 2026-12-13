@@ -35,11 +35,19 @@
     <img src="icon.svg" alt="">
     <b>Museum Zoologi Frater Vianney</b>
     <small>Memuat aplikasi…</small>
-    <a href="https://script.google.com/macros/s/AKfycbyp2JK75q_t-loDjKLOuZUUT5_AQP5ed8zXjaknDLwVENOqDn9D6nPlfvjUk6O7mjwo/exec" target="_top">Lama? Buka langsung di sini →</a>
+    <a id="direct" href="https://script.google.com/macros/s/AKfycbyp2JK75q_t-loDjKLOuZUUT5_AQP5ed8zXjaknDLwVENOqDn9D6nPlfvjUk6O7mjwo/exec" target="_top">Lama? Buka langsung di sini →</a>
   </div>
-  <iframe id="app" src="https://script.google.com/macros/s/AKfycbyp2JK75q_t-loDjKLOuZUUT5_AQP5ed8zXjaknDLwVENOqDn9D6nPlfvjUk6O7mjwo/exec" title="Museum Zoologi Frater Vianney" allow="clipboard-write"></iframe>
+  <iframe id="app" title="Museum Zoologi Frater Vianney" allow="clipboard-write"></iframe>
   <script>
     // Alamat web app Google Apps Script — ganti bila deploy ulang dengan URL baru
+    var EXEC_URL = 'https://script.google.com/macros/s/AKfycbyp2JK75q_t-loDjKLOuZUUT5_AQP5ed8zXjaknDLwVENOqDn9D6nPlfvjUk6O7mjwo/exec';
+    // Link QR koleksi (…?id=KOL-xxx atau …?page=koleksi&id=KOL-xxx) diteruskan ke halaman info koleksi
+    // pengunjung (tanpa login). Tanpa id -> aplikasi petugas (login).
+    var q = new URLSearchParams(location.search);
+    var id = q.get('id') || '';
+    var target = EXEC_URL + (id ? '?page=koleksi&id=' + encodeURIComponent(id) : '');
+    document.getElementById('app').src = target;
+    document.getElementById('direct').href = target;
     var s = document.getElementById('splash');
     document.getElementById('app').addEventListener('load', function(){ s.classList.add('done'); });
     setTimeout(function(){ s.classList.add('slow'); }, 7000);
