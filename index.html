@@ -42,10 +42,11 @@
     // Alamat web app Google Apps Script — ganti bila deploy ulang dengan URL baru
     var EXEC_URL = 'https://script.google.com/macros/s/AKfycbyp2JK75q_t-loDjKLOuZUUT5_AQP5ed8zXjaknDLwVENOqDn9D6nPlfvjUk6O7mjwo/exec';
     // Link QR koleksi (…?id=KOL-xxx atau …?page=koleksi&id=KOL-xxx) diteruskan ke halaman info koleksi
-    // pengunjung (tanpa login). Tanpa id -> aplikasi petugas (login).
+    // pengunjung (tanpa login). ?page=info -> Dashboard Pengunjung. Selain itu -> aplikasi petugas (login).
     var q = new URLSearchParams(location.search);
     var id = q.get('id') || '';
-    var target = EXEC_URL + (id ? '?page=koleksi&id=' + encodeURIComponent(id) : '');
+    var page = q.get('page') || '';
+    var target = EXEC_URL + (id ? '?page=koleksi&id=' + encodeURIComponent(id) : (page === 'info' ? '?page=info' : ''));
     document.getElementById('app').src = target;
     document.getElementById('direct').href = target;
     var s = document.getElementById('splash');
